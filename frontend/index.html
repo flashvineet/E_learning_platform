@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlatform - Online Learning</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">EduPlatform</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('courses')">Courses</a></li>
+                <li><a href="#" onclick="showSection('dashboard')">My Learning</a></li>
+                <li><a href="#" onclick="showSection('create')" id="createLink" style="display: none;">Create Course</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary" onclick="showLogin()">Login</button>
+                <button class="btn btn-primary" onclick="showRegister()">Sign Up</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="container">
+                    <h1>Learn Without Limits</h1>
+                    <p>Discover thousands of courses from expert instructors and advance your skills</p>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search for courses..." id="searchInput">
+                        <button onclick="searchCourses()">Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container" style="padding: 3rem 0;">
+                <h2 class="section-title">Featured Courses</h2>
+                
+                <div class="category-filters">
+                    <button class="filter-btn active" onclick="filterCourses('all')">All</button>
+                    <button class="filter-btn" onclick="filterCourses('Programming')">Programming</button>
+                    <button class="filter-btn" onclick="filterCourses('Design')">Design</button>
+                    <button class="filter-btn" onclick="filterCourses('Business')">Business</button>
+                    <button class="filter-btn" onclick="filterCourses('Marketing')">Marketing</button>
+                </div>
+
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- Courses will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="section">
+            <div class="container">
+                <h2 class="section-title">All Courses</h2>
+                
+                <div class="category-filters">
+                    <button class="filter-btn active" onclick="filterCourses('all')">All</button>
+                    <button class="filter-btn" onclick="filterCourses('Programming')">Programming</button>
+                    <button class="filter-btn" onclick="filterCourses('Design')">Design</button>
+                    <button class="filter-btn" onclick="filterCourses('Business')">Business</button>
+                    <button class="filter-btn" onclick="filterCourses('Marketing')">Marketing</button>
+                </div>
+
+                <div class="courses-grid" id="allCoursesGrid">
+                    <!-- Courses will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <div class="user-info">
+                        <div class="avatar" id="userAvatar">JD</div>
+                        <div>
+                            <h2 id="welcomeMessage">Welcome back!</h2>
+                            <p>Continue your learning journey</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="enrolledCount">0</div>
+                        <div>Enrolled Courses</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="completedCount">0</div>
+                        <div>Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="averageProgress">0%</div>
+                        <div>Average Progress</div>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <div class="tab active" onclick="showTab('enrolled')">My Courses</div>
+                    <div class="tab" onclick="showTab('certificates')">Certificates</div>
+                    <div class="tab" onclick="showTab('assignments')">Assignments</div>
+                </div>
+
+                <div id="enrolled" class="tab-content active">
+                    <div class="courses-grid" id="enrolledCourses">
+                        <!-- Enrolled courses will be populated here -->
+                    </div>
+                </div>
+
+                <div id="certificates" class="tab-content">
+                    <div id="certificatesList">
+                        <p style="text-align: center; color: #666; padding: 2rem;">Complete courses to earn certificates!</p>
+                    </div>
+                </div>
+
+                <div id="assignments" class="tab-content">
+                    <div id="assignmentsList">
+                        <p style="text-align: center; color: #666; padding: 2rem;">No assignments yet. Enroll in courses to get started!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Create Course Section -->
+        <section id="create" class="section">
+            <div class="container">
+                <h2 class="section-title">Create New Course</h2>
+                
+                <form class="create-course-form" onsubmit="createCourse(event)">
+                    <div class="form-group">
+                        <label for="courseTitle">Course Title</label>
+                        <input type="text" id="courseTitle" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="courseDescription">Course Description</label>
+                        <textarea id="courseDescription" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="courseCategory">Category</label>
+                            <select id="courseCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Programming">Programming</option>
+                                <option value="Design">Design</option>
+                                <option value="Business">Business</option>
+                                <option value="Marketing">Marketing</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="coursePrice">Price ($)</label>
+                            <input type="number" id="coursePrice" min="0" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Course Thumbnail</label>
+                        <div class="file-upload" onclick="document.getElementById('thumbnailFile').click()">
+                            <p>📁 Click to upload thumbnail image</p>
+                            <input type="file" id="thumbnailFile" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Course Video</label>
+                        <div class="file-upload" onclick="document.getElementById('videoFile').click()">
+                            <p>🎥 Click to upload course video</p>
+                            <input type="file" id="videoFile" accept="video/*" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Course PDF Materials</label>
+                        <div class="file-upload" onclick="document.getElementById('pdfFile').click()">
+                            <p>📄 Click to upload PDF materials</p>
+                            <input type="file" id="pdfFile" accept=".pdf" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="courseLessons">Course Lessons (one per line)</label>
+                        <textarea id="courseLessons" placeholder="Lesson 1: Introduction&#10;Lesson 2: Getting Started&#10;Lesson 3: Advanced Topics"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Create Course</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Learning Interface Section -->
+        <section id="learning" class="section">
+            <div class="container">
+                <div class="learning-interface">
+                    <div class="video-player" id="videoPlayer">
+                        📹 Video Player - Click lessons to start learning
+                    </div>
+                    
+                    <div style="display: flex; gap: 2rem; padding: 2rem;">
+                        <div style="flex: 2;">
+                            <h2 id="currentCourseTitle">Course Title</h2>
+                            <div id="courseControls" style="margin: 1rem 0;">
+                                <button class="btn btn-secondary" onclick="markLessonComplete()">Mark as Complete</button>
+                                <button class="btn btn-primary" onclick="takeQuiz()">Take Quiz</button>
+                                <button class="btn btn-success" onclick="downloadCertificate()" id="certificateBtn" style="display: none;">Download Certificate</button>
+                            </div>
+                            <div id="lessonContent">
+                                <p>Select a lesson from the sidebar to begin learning.</p>
+                            </div>
+                        </div>
+                        
+                        <div style="flex: 1;">
+                            <div class="course-sidebar">
+                                <h3>Course Lessons</h3>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="courseProgressBar" style="width: 0%"></div>
+                                </div>
+                                <p style="margin-bottom: 1rem;"><span id="courseProgressText">0%</span> Complete</p>
+                                <ul class="lesson-list" id="lessonList">
+                                    <!-- Lessons will be populated here -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Course Detail Modal -->
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalContent">
+                <!-- Course details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeQuizModal()">&times;</span>
+            <div id="quizContent">
+                <!-- Quiz content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <div style="text-align: center;">
+                <h2>Login to EduPlatform</h2>
+                <form onsubmit="loginUser(event)" style="margin: 2rem 0;">
+                    <div class="form-group">
+                        <input type="text" id="loginUsername" placeholder="Username" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+                
+                <div style="margin: 1rem 0; color: #666;">Or login with:</div>
+                <div class="social-login">
+                    <button class="social-btn google-btn" onclick="socialLogin('google')">
+                        🔴 Google
+                    </button>
+                    <button class="social-btn facebook-btn" onclick="socialLogin('facebook')">
+                        🔵 Facebook
+                    </button>
+                </div>
+                
+                <p style="margin-top: 1rem;">
+                    Don't have an account? 
+                    <a href="#" onclick="closeLoginModal(); showRegister();" style="color: #3498db;">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <div style="text-align: center;">
+                <h2>Create Account</h2>
+                <form onsubmit="registerUser(event)" style="margin: 2rem 0;">
+                    <div class="form-group">
+                        <input type="text" id="registerName" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="registerEmail" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="registerUsername" placeholder="Username" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="registerPassword" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="userRole" required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="instructor">Instructor</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                </form>
+                
+                <div style="margin: 1rem 0; color: #666;">Or signup with:</div>
+                <div class="social-login">
+                    <button class="social-btn google-btn" onclick="socialLogin('google')">
+                        🔴 Google
+                    </button>
+                    <button class="social-btn facebook-btn" onclick="socialLogin('facebook')">
+                        🔵 Facebook
+                    </button>
+                </div>
+                
+                <p style="margin-top: 1rem;">
+                    Already have an account? 
+                    <a href="#" onclick="closeRegisterModal(); showLogin();" style="color: #3498db;">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        
+        // Enhanced course data with lessons, quizzes, and assignments
+        let courses = [
+            {
+                id: 1,
+                title: "Complete JavaScript Course",
+                description: "Master JavaScript from basics to advanced concepts including ES6+, async programming, and modern frameworks.",
+                thumbnail: "📚",
+                videoUrl: "https://example.com/video1",
+                pdfUrl: "https://example.com/pdf1",
+                category: "Programming",
+                price: 99.99,
+                instructor: "Jane Smith",
+                enrolled: false,
+                progress: 0,
+                lessons: [
+                    { id: 1, title: "Introduction to JavaScript", completed: false, content: "Welcome to JavaScript! Learn the basics of programming." },
+                    { id: 2, title: "Variables and Data Types", completed: false, content: "Understanding different data types in JavaScript." },
+                    { id: 3, title: "Functions and Scope", completed: false, content: "Creating reusable code with functions." },
+                    { id: 4, title: "DOM Manipulation", completed: false, content: "Interacting with HTML elements using JavaScript." },
+                    { id: 5, title: "Async Programming", completed: false, content: "Promises, async/await, and handling asynchronous operations." }
+                ],
+                quizzes: [
+                    {
+                        id: 1,
+                        title: "JavaScript Basics Quiz",
+                        questions: [
+                            {
+                                question: "What is the correct way to declare a variable in JavaScript?",
+                                options: ["var myVar;", "variable myVar;", "v myVar;", "declare myVar;"],
+                                correct: 0
+                            },
+                            {
+                                question: "Which method is used to add an element to an array?",
+                                options: ["add()", "append()", "push()", "insert()"],
+                                correct: 2
+                            }
+                        ]
+                    }
+                ],
+                assignments: [
+                    {
+                        id: 1,
+                        title: "Build a Todo App",
+                        description: "Create a simple todo application using HTML, CSS, and JavaScript",
+                        dueDate: "2024-12-15",
+                        submitted: false
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "UI/UX Design Fundamentals",
+                description: "Learn the principles of user interface and user experience design with hands-on projects.",
+                thumbnail: "🎨",
+                videoUrl: "https://example.com/video2",
+                pdfUrl: "https://example.com/pdf2",
+                category: "Design",
+                price: 79.99,
+                instructor: "Mike Johnson",
+                enrolled: false,
+                progress: 0,
+                lessons: [
+                    { id: 1, title: "Design Principles", completed: false, content: "Understanding fundamental design principles." },
+                    { id: 2, title: "Color Theory", completed: false, content: "How to use colors effectively in design." },
+                    { id: 3, title: "Typography", completed: false, content: "Choosing and using fonts in your designs." },
+                    { id: 4, title: "User Research", completed: false, content: "Understanding your users and their needs." }
+                ],
+                quizzes: [
+                    {
+                        id: 1,
+                        title: "Design Principles Quiz",
+                        questions: [
+                            {
+                                question: "What is the rule of thirds in design?",
+                                options: ["A pricing strategy", "A composition guideline", "A color theory", "A typography rule"],
+                                correct: 1
+                            }
+                        ]
+                    }
+                ],
+                assignments: [
+                    {
+                        id: 1,
+                        title: "Design a Mobile App Interface",
+                        description: "Create wireframes and mockups for a mobile application",
+                        dueDate: "2024-12-20",
+                        submitted: false
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Digital Marketing Strategy",
+                description: "Comprehensive guide to digital marketing including SEO, social media, and content marketing.",
+                thumbnail: "📊",
+                videoUrl: "https://example.com/video3",
+                pdfUrl: "https://example.com/pdf3",
+                category: "Marketing",
+                price: 89.99,
+                instructor: "Sarah Wilson",
+                enrolled: false,
+                progress: 0,
+                lessons: [
+                    { id: 1, title: "Marketing Fundamentals", completed: false, content: "Basic concepts of digital marketing." },
+                    { id: 2, title: "SEO Basics", completed: false, content: "Search engine optimization strategies." },
+                    { id: 3, title: "Social Media Marketing", completed: false, content: "Building brand presence on social platforms." }
+                ],
+                quizzes: [
+                    {
+                        id: 1,
+                        title: "Digital Marketing Quiz",
+                        questions: [
+                            {
+                                question: "What does SEO stand for?",
+                                options: ["Social Engine Optimization", "Search Engine Optimization", "Site Engine Optimization", "System Engine Optimization"],
+                                correct: 1
+                            }
+                        ]
+                    }
+                ],
+                assignments: [
+                    {
+                        id: 1,
+                        title: "Create a Marketing Campaign",
+                        description: "Develop a complete digital marketing strategy for a fictitious product",
+                        dueDate: "2024-12-25",
+                        submitted: false
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Business Analytics with Python",
+                description: "Learn data analysis and visualization using Python for business intelligence.",
+                thumbnail: "📈",
+                videoUrl: "https://example.com/video4",
+                pdfUrl: "https://example.com/pdf4",
+                category: "Business",
+                price: 129.99,
+                instructor: "David Chen",
+                enrolled: false,
+                progress: 0,
+                lessons: [
+                    { id: 1, title: "Python Basics for Business", completed: false, content: "Introduction to Python programming." },
+                    { id: 2, title: "Data Analysis with Pandas", completed: false, content: "Working with data using the Pandas library." },
+                    { id: 3, title: "Data Visualization", completed: false, content: "Creating charts and graphs with Matplotlib." }
+                ],
+                quizzes: [
+                    {
+                        id: 1,
+                        title: "Python Analytics Quiz",
+                        questions: [
+                            {
+                                question: "Which library is primarily used for data manipulation in Python?",
+                                options: ["NumPy", "Pandas", "Matplotlib", "Seaborn"],
+                                correct: 1
+                            }
+                        ]
+                    }
+                ],
+                assignments: [
+                    {
+                        id: 1,
+                        title: "Sales Data Analysis",
+                        description: "Analyze a sales dataset and create visualizations to identify trends",
+                        dueDate: "2024-12-30",
+                        submitted: false
+                    }
+                ]
+            }
+        ];
+
+        let currentUser = null;
+        let currentFilter = 'all';
+        let currentCourse = null;
+        let currentLesson = null;
+        let certificates = [];
+
+        // Initialize the application
+        function init() {
+            renderCourses();
+            setupFileUploadHandlers();
+        }
+
+        // Setup file upload drag and drop handlers
+        function setupFileUploadHandlers() {
+            const fileUploads = document.querySelectorAll('.file-upload');
+            fileUploads.forEach(upload => {
+                upload.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    upload.classList.add('dragover');
+                });
+
+                upload.addEventListener('dragleave', () => {
+                    upload.classList.remove('dragover');
+                });
+
+                upload.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    upload.classList.remove('dragover');
+                    const files = e.dataTransfer.files;
+                    if (files.length > 0) {
+                        handleFileUpload(files[0], upload);
+                    }
+                });
+            });
+        }
+
+        // Handle file upload
+        function handleFileUpload(file, uploadElement) {
+            const fileType = file.type;
+            const fileName = file.name;
+            
+            uploadElement.innerHTML = `<p>✅ ${fileName} uploaded successfully</p>`;
+            
+            // In a real application, you would upload the file to a server
+            console.log('File uploaded:', fileName, fileType);
+        }
+
+        // Render courses based on current filter
+        function renderCourses(coursesToRender = courses) {
+            const grids = ['coursesGrid', 'allCoursesGrid'];
+            const filteredCourses = currentFilter === 'all' 
+                ? coursesToRender 
+                : coursesToRender.filter(course => course.category === currentFilter);
+
+            grids.forEach(gridId => {
+                const grid = document.getElementById(gridId);
+                if (grid) {
+                    grid.innerHTML = filteredCourses.map(course => `
+                        <div class="course-card" data-category="${course.category}">
+                            <div class="course-thumbnail">${course.thumbnail}</div>
+                            <div class="course-content">
+                                <h3 class="course-title">${course.title}</h3>
+                                <p class="course-description">${course.description}</p>
+                                <div class="instructor">Instructor: ${course.instructor}</div>
+                                <div class="course-meta">
+                                    <span class="course-category">${course.category}</span>
+                                    <span class="course-price">${course.price}</span>
+                                </div>
+                                ${course.enrolled ? 
+                                    `<div class="progress-bar">
+                                        <div class="progress-fill" style="width: ${course.progress}%"></div>
+                                    </div>
+                                    <div style="font-size: 0.875rem; color: #666; margin-bottom: 1rem;">Progress: ${course.progress}%</div>
+                                    <button class="btn btn-primary" onclick="viewCourse(${course.id})">Continue Learning</button>` :
+                                    `<button class="btn btn-primary" onclick="enrollCourse(${course.id})">Enroll Now</button>`
+                                }
+                                <button class="btn btn-secondary" onclick="showCourseDetails(${course.id})" style="margin-left: 0.5rem;">View Details</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            });
+        }
+
+        // Filter courses by category
+        function filterCourses(category) {
+            currentFilter = category;
+            
+            // Update active filter button in current section
+            const activeSection = document.querySelector('.section.active');
+            const filterBtns = activeSection.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase() === category || (category === 'all' && btn.textContent === 'All')) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            renderCourses();
+        }
+
+        // Search courses
+        function searchCourses() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filteredCourses = courses.filter(course => 
+                course.title.toLowerCase().includes(searchTerm) ||
+                course.description.toLowerCase().includes(searchTerm) ||
+                course.category.toLowerCase().includes(searchTerm) ||
+                course.instructor.toLowerCase().includes(searchTerm)
+            );
+            renderCourses(filteredCourses);
+        }
+
+        // Show course details in modal
+        function showCourseDetails(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            const modal = document.getElementById('courseModal');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <h2>${course.title}</h2>
+                <div style="font-size: 1.2rem; margin: 1rem 0;">${course.thumbnail}</div>
+                <p><strong>Instructor:</strong> ${course.instructor}</p>
+                <p><strong>Category:</strong> ${course.category}</p>
+                <p><strong>Price:</strong> ${course.price}</p>
+                <h3>Course Description</h3>
+                <p>${course.description}</p>
+                <h3>Course Content (${course.lessons.length} lessons)</h3>
+                <ul>
+                    ${course.lessons.map(lesson => `<li>${lesson.title}</li>`).join('')}
+                </ul>
+                <h3>What you'll learn:</h3>
+                <ul>
+                    <li>Comprehensive understanding of the subject</li>
+                    <li>Practical hands-on experience</li>
+                    <li>Industry best practices</li>
+                    <li>Real-world project experience</li>
+                </ul>
+                <div style="margin-top: 2rem;">
+                    ${course.enrolled ? 
+                        `<button class="btn btn-primary" onclick="viewCourse(${course.id})">Continue Learning</button>` :
+                        `<button class="btn btn-primary" onclick="enrollCourse(${course.id})">Enroll Now - ${course.price}</button>`
+                    }
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('courseModal').style.display = 'none';
+        }
+
+        // Enroll in course
+        function enrollCourse(courseId) {
+            if (!currentUser) {
+                alert('Please login to enroll in courses');
+                showLogin();
+                return;
+            }
+            
+            const course = courses.find(c => c.id === courseId);
+            course.enrolled = true;
+            course.progress = 0;
+            
+            alert(`Successfully enrolled in "${course.title}"!`);
+            renderCourses();
+            closeModal();
+            updateDashboardStats();
+        }
+
+        // View course content (learning interface)
+        function viewCourse(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            currentCourse = course;
+            
+            showSection('learning');
+            loadCourseContent(course);
+        }
+
+        // Load course content in learning interface
+        function loadCourseContent(course) {
+            document.getElementById('currentCourseTitle').textContent = course.title;
+            
+            const lessonList = document.getElementById('lessonList');
+            lessonList.innerHTML = course.lessons.map((lesson, index) => `
+                <li class="lesson-item ${lesson.completed ? 'completed' : ''}" onclick="selectLesson(${course.id}, ${lesson.id})">
+                    ${lesson.completed ? '✓' : index + 1}. ${lesson.title}
+                </li>
+            `).join('');
+            
+            updateCourseProgress(course);
+            
+            // Select first incomplete lesson or first lesson
+            const firstIncomplete = course.lessons.find(l => !l.completed) || course.lessons[0];
+            if (firstIncomplete) {
+                selectLesson(course.id, firstIncomplete.id);
+            }
+        }
+
+        // Select a lesson
+        function selectLesson(courseId, lessonId) {
+            const course = courses.find(c => c.id === courseId);
+            const lesson = course.lessons.find(l => l.id === lessonId);
+            currentLesson = lesson;
+            
+            // Update active lesson
+            document.querySelectorAll('.lesson-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update video player and lesson content
+            document.getElementById('videoPlayer').innerHTML = `
+                📹 Playing: ${lesson.title}<br>
+                <small>Video content would be displayed here</small>
+            `;
+            
+            document.getElementById('lessonContent').innerHTML = `
+                <h3>${lesson.title}</h3>
+                <p>${lesson.content}</p>
+                <div style="margin-top: 2rem;">
+                    <h4>Additional Resources:</h4>
+                    <ul>
+                        <li><a href="${course.pdfUrl}" target="_blank">📄 Course Materials (PDF)</a></li>
+                        <li><a href="${course.videoUrl}" target="_blank">🎥 Video Resources</a></li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        // Mark lesson as complete
+        function markLessonComplete() {
+            if (!currentLesson || !currentCourse) {
+                alert('Please select a lesson first');
+                return;
+            }
+            
+            currentLesson.completed = true;
+            
+            // Update progress
+            const completedLessons = currentCourse.lessons.filter(l => l.completed).length;
+            currentCourse.progress = Math.round((completedLessons / currentCourse.lessons.length) * 100);
+            
+            // Reload course content to update UI
+            loadCourseContent(currentCourse);
+            updateDashboardStats();
+            
+            // Show certificate button if course is complete
+            if (currentCourse.progress === 100) {
+                document.getElementById('certificateBtn').style.display = 'inline-block';
+                if (!certificates.find(c => c.courseId === currentCourse.id)) {
+                    certificates.push({
+                        id: Date.now(),
+                        courseId: currentCourse.id,
+                        courseTitle: currentCourse.title,
+                        completedDate: new Date().toLocaleDateString(),
+                        instructor: currentCourse.instructor
+                    });
+                }
+            }
+            
+            alert('Lesson marked as complete!');
+        }
+
+        // Update course progress display
+        function updateCourseProgress(course) {
+            const progressBar = document.getElementById('courseProgressBar');
+            const progressText = document.getElementById('courseProgressText');
+            
+            progressBar.style.width = course.progress + '%';
+            progressText.textContent = course.progress + '%';
+        }
+
+        // Take quiz
+        function takeQuiz() {
+            if (!currentCourse) {
+                alert('Please select a course first');
+                return;
+            }
+            
+            const quiz = currentCourse.quizzes[0]; // Take first quiz for simplicity
+            if (!quiz) {
+                alert('No quiz available for this course yet');
+                return;
+            }
+            
+            showQuizModal(quiz);
+        }
+
+        // Show quiz modal
+        function showQuizModal(quiz) {
+            const modal = document.getElementById('quizModal');
+            const content = document.getElementById('quizContent');
+            
+            content.innerHTML = `
+                <h2>${quiz.title}</h2>
+                <div id="quizQuestions">
+                    ${quiz.questions.map((q, index) => `
+                        <div class="question">
+                            <h3>Question ${index + 1}: ${q.question}</h3>
+                            <ul class="options">
+                                ${q.options.map((option, optIndex) => `
+                                    <li onclick="selectOption(${index}, ${optIndex})" data-question="${index}" data-option="${optIndex}">
+                                        ${option}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    `).join('')}
+                </div>
+                <button class="btn btn-primary" onclick="submitQuiz(${JSON.stringify(quiz).replace(/"/g, '&quot;')})">Submit Quiz</button>
+                <div id="quizResults" style="display: none;"></div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        // Select quiz option
+        function selectOption(questionIndex, optionIndex) {
+            const questionDiv = document.querySelector(`[data-question="${questionIndex}"]`).closest('.question');
+            const options = questionDiv.querySelectorAll('.options li');
+            
+            options.forEach(opt => opt.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        // Submit quiz
+        function submitQuiz(quiz) {
+            const questions = document.querySelectorAll('.question');
+            let score = 0;
+            const answers = [];
+            
+            questions.forEach((question, index) => {
+                const selected = question.querySelector('.options li.selected');
+                if (selected) {
+                    const selectedIndex = parseInt(selected.dataset.option);
+                    answers.push(selectedIndex);
+                    
+                    if (selectedIndex === quiz.questions[index].correct) {
+                        score++;
+                        selected.classList.add('correct');
+                    } else {
+                        selected.classList.add('incorrect');
+                        // Show correct answer
+                        const correctOption = question.querySelectorAll('.options li')[quiz.questions[index].correct];
+                        correctOption.classList.add('correct');
+                    }
+                } else {
+                    answers.push(-1);
+                }
+            });
+            
+            const percentage = Math.round((score / quiz.questions.length) * 100);
+            
+            document.getElementById('quizResults').innerHTML = `
+                <div class="quiz-results">
+                    <h3>Quiz Results</h3>
+                    <p>You scored ${score} out of ${quiz.questions.length} (${percentage}%)</p>
+                    <p>${percentage >= 70 ? '🎉 Congratulations! You passed!' : '📚 Keep studying and try again!'}</p>
+                </div>
+            `;
+            
+            document.getElementById('quizResults').style.display = 'block';
+        }
+
+        // Close quiz modal
+        function closeQuizModal() {
+            document.getElementById('quizModal').style.display = 'none';
+        }
+
+        // Download certificate
+        function downloadCertificate() {
+            if (!currentCourse || currentCourse.progress !== 100) {
+                alert('Complete the course first to get your certificate');
+                return;
+            }
+            
+            // Simulate certificate download
+            const certificate = {
+                courseTitle: currentCourse.title,
+                studentName: currentUser.name,
+                instructor: currentCourse.instructor,
+                completionDate: new Date().toLocaleDateString()
+            };
+            
+            alert(`🎓 Certificate downloaded!\n\nThis certifies that ${certificate.studentName} has successfully completed "${certificate.courseTitle}" taught by ${certificate.instructor} on ${certificate.completionDate}.`);
+        }
+
+        // Navigation functions
+        function showSection(sectionName) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionName).classList.add('active');
+            
+            if (sectionName === 'dashboard') {
+                updateDashboard();
+            } else if (sectionName === 'courses') {
+                renderCourses();
+            }
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            if (!currentUser) {
+                alert('Please login to access your dashboard');
+                showLogin();
+                return;
+            }
+            
+            updateDashboardStats();
+            updateEnrolledCourses();
+            updateCertificates();
+            updateAssignments();
+        }
+
+        // Update dashboard statistics
+        function updateDashboardStats() {
+            const enrolledCourses = courses.filter(course => course.enrolled);
+            const completedCourses = enrolledCourses.filter(course => course.progress === 100);
+            const avgProgress = enrolledCourses.length > 0 
+                ? Math.round(enrolledCourses.reduce((sum, course) => sum + course.progress, 0) / enrolledCourses.length)
+                : 0;
+            
+            document.getElementById('enrolledCount').textContent = enrolledCourses.length;
+            document.getElementById('completedCount').textContent = completedCourses.length;
+            document.getElementById('averageProgress').textContent = avgProgress + '%';
+        }
+
+        // Update enrolled courses in dashboard
+        function updateEnrolledCourses() {
+            const enrolledCoursesGrid = document.getElementById('enrolledCourses');
+            const enrolledCourses = courses.filter(course => course.enrolled);
+            
+            if (enrolledCourses.length === 0) {
+                enrolledCoursesGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: #666;">
+                        <p>You haven't enrolled in any courses yet.</p>
+                        <button class="btn btn-primary" onclick="showSection('courses')" style="margin-top: 1rem;">Browse Courses</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            enrolledCoursesGrid.innerHTML = enrolledCourses.map(course => `
+                <div class="course-card">
+                    <div class="course-thumbnail">${course.thumbnail}</div>
+                    <div class="course-content">
+                        <h3 class="course-title">${course.title}</h3>
+                        <p class="course-description">${course.description}</p>
+                        <div class="instructor">Instructor: ${course.instructor}</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${course.progress}%"></div>
+                        </div>
+                        <div style="font-size: 0.875rem; color: #666; margin-bottom: 1rem;">Progress: ${course.progress}%</div>
+                        <button class="btn btn-primary" onclick="viewCourse(${course.id})">
+                            ${course.progress === 100 ? 'Review Course' : 'Continue Learning'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Update certificates
+        function updateCertificates() {
+            const certificatesList = document.getElementById('certificatesList');
+            
+            if (certificates.length === 0) {
+                certificatesList.innerHTML = '<p style="text-align: center; color: #666; padding: 2rem;">Complete courses to earn certificates!</p>';
+                return;
+            }
+            
+            certificatesList.innerHTML = certificates.map(cert => `
+                <div class="course-card">
+                    <div class="course-content">
+                        <h3>🎓 ${cert.courseTitle}</h3>
+                        <p>Completed on: ${cert.completedDate}</p>
+                        <p>Instructor: ${cert.instructor}</p>
+                        <button class="btn btn-primary" onclick="downloadCertificate()">Download Certificate</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Update assignments
+        function updateAssignments() {
+            const assignmentsList = document.getElementById('assignmentsList');
+            const enrolledCourses = courses.filter(course => course.enrolled);
+            let allAssignments = [];
+            
+            enrolledCourses.forEach(course => {
+                course.assignments.forEach(assignment => {
+                    allAssignments.push({...assignment, courseName: course.title});
+                });
+            });
+            
+            if (allAssignments.length === 0) {
+                assignmentsList.innerHTML = '<p style="text-align: center; color: #666; padding: 2rem;">No assignments yet. Enroll in courses to get started!</p>';
+                return;
+            }
+            
+            assignmentsList.innerHTML = allAssignments.map(assignment => `
+                <div class="course-card">
+                    <div class="course-content">
+                        <h3>${assignment.title}</h3>
+                        <p><strong>Course:</strong> ${assignment.courseName}</p>
+                        <p>${assignment.description}</p>
+                        <p><strong>Due Date:</strong> ${assignment.dueDate}</p>
+                        <p><strong>Status:</strong> ${assignment.submitted ? '✅ Submitted' : '⏳ Pending'}</p>
+                        ${!assignment.submitted ? 
+                            `<button class="btn btn-primary" onclick="submitAssignment(${assignment.id})">Submit Assignment</button>` :
+                            `<button class="btn btn-secondary" disabled>Assignment Submitted</button>`
+                        }
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Submit assignment
+        function submitAssignment(assignmentId) {
+            // Find and update assignment
+            courses.forEach(course => {
+                const assignment = course.assignments.find(a => a.id === assignmentId);
+                if (assignment) {
+                    assignment.submitted = true;
+                }
+            });
+            
+            alert('Assignment submitted successfully!');
+            updateAssignments();
+        }
+
+        // Tab switching
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Create new course
+        function createCourse(event) {
+            event.preventDefault();
+            
+            if (!currentUser || currentUser.role !== 'instructor') {
+                alert('Only instructors can create courses');
+                return;
+            }
+            
+            const title = document.getElementById('courseTitle').value;
+            const description = document.getElementById('courseDescription').value;
+            const category = document.getElementById('courseCategory').value;
+            const price = parseFloat(document.getElementById('coursePrice').value);
+            const lessonsText = document.getElementById('courseLessons').value;
+            
+            const lessons = lessonsText.split('\n').filter(line => line.trim()).map((line, index) => ({
+                id: index + 1,
+                title: line.trim(),
+                completed: false,
+                content: `Content for ${line.trim()}`
+            }));
+            
+            const newCourse = {
+                id: Date.now(),
+                title,
+                description,
+                thumbnail: "📚",
+                videoUrl: "https://example.com/video",
+                pdfUrl: "https://example.com/pdf",
+                category,
+                price,
+                instructor: currentUser.name,
+                enrolled: false,
+                progress: 0,
+                lessons,
+                quizzes: [],
+                assignments: []
+            };
+            
+            courses.push(newCourse);
+            
+            alert('Course created successfully!');
+            document.querySelector('.create-course-form').reset();
+            renderCourses();
+        }
+
+        // Authentication functions
+        function showLogin() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        function showRegister() {
+            document.getElementById('registerModal').style.display = 'block';
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').style.display = 'none';
+        }
+
+        function loginUser(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simple validation (in real app, this would be server-side)
+            if (username && password) {
+                currentUser = { 
+                    username, 
+                    name: username,
+                    role: 'student' // Default role
+                };
+                
+                closeLoginModal();
+                updateAuthButtons();
+                alert(`Welcome back, ${username}!`);
+            } else {
+                alert('Please enter valid credentials');
+            }
+        }
+
+        function registerUser(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const username = document.getElementById('registerUsername').value;
+            const password = document.getElementById('registerPassword').value;
+            const role = document.getElementById('userRole').value;
+            
+            if (name && email && username && password && role) {
+                currentUser = { 
+                    username, 
+                    name, 
+                    email, 
+                    role 
+                };
+                
+                closeRegisterModal();
+                updateAuthButtons();
+                alert(`Account created! Welcome, ${name}!`);
+                
+                // Show create course link if instructor
+                if (role === 'instructor') {
+                    document.getElementById('createLink').style.display = 'block';
+                }
+            } else {
+                alert('Please fill in all fields');
+            }
+        }
+
+        function socialLogin(provider) {
+            // Simulate social login
+            const name = `User via ${provider.charAt(0).toUpperCase() + provider.slice(1)}`;
+            currentUser = { 
+                username: name.toLowerCase().replace(/\s+/g, ''),
+                name, 
+                role: 'student',
+                provider 
+            };
+            
+            closeLoginModal();
+            closeRegisterModal();
+            updateAuthButtons();
+            alert(`Welcome! You've signed in with ${provider.charAt(0).toUpperCase() + provider.slice(1)}`);
+        }
+
+        function logout() {
+            currentUser = null;
+            certificates = [];
+            updateAuthButtons();
+            document.getElementById('createLink').style.display = 'none';
+            showSection('home');
+            alert('Logged out successfully');
+        }
+
+        function updateAuthButtons() {
+            const authButtons = document.querySelector('.auth-buttons');
+            if (currentUser) {
+                const initials = currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                document.getElementById('userAvatar').textContent = initials;
+                document.getElementById('welcomeMessage').textContent = `Welcome back, ${currentUser.name}!`;
+                
+                authButtons.innerHTML = `
+                    <span style="color: white; margin-right: 1rem;">Hello, ${currentUser.name}</span>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                `;
+            } else {
+                authButtons.innerHTML = `
+                    <button class="btn btn-secondary" onclick="showLogin()">Login</button>
+                    <button class="btn btn-primary" onclick="showRegister()">Sign Up</button>
+                `;
+            }
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = ['courseModal', 'quizModal', 'loginModal', 'registerModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Search on Enter key
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        searchCourses();
+                    }
+                });
+            }
+        });
+
+        // Initialize the application
+        init();
+    </script>
+</body>
+</html>
